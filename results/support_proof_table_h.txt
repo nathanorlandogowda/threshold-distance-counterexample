@@ -1,0 +1,14 @@
+fact checked for all threshold partitions of order <= 14: largest entry = (#nonzero) - 1, nonzero part is connected TP
+p= 2  h(p)=  8  h(p)-9p= -10  minimiser (1, 1)
+p= 3  h(p)=  3  h(p)-9p= -24  minimiser (2, 2, 2)
+p= 4  h(p)=  0  h(p)-9p= -36  minimiser (3, 3, 3, 3)
+p= 5  h(p)=  3  h(p)-9p= -42  minimiser (4, 4, 4, 3, 3)
+p= 6  h(p)= 10  h(p)-9p= -44  minimiser (5, 4, 3, 3, 2, 1)
+p= 7  h(p)= 19  h(p)-9p= -44  minimiser (6, 5, 3, 3, 2, 2, 1)
+p= 8  h(p)= 30  h(p)-9p= -42  minimiser (7, 5, 4, 3, 3, 2, 1, 1)
+p= 9  h(p)= 43  h(p)-9p= -38  minimiser (8, 4, 3, 3, 2, 1, 1, 1, 1)
+p=10  h(p)= 58  h(p)-9p= -32  minimiser (9, 5, 3, 3, 2, 2, 1, 1, 1, 1)
+p=11  h(p)= 75  h(p)-9p= -24  minimiser (10, 5, 4, 3, 3, 2, 1, 1, 1, 1, 1)
+min_{2<=p<=11} h(p)-9p = -44  (p=0 gives 0)
+min over p in 12..200 of (p-4)^2-9p = -44
+formula 5n-52 / 5n-53 vs exact DP for n=26..400: mismatches []

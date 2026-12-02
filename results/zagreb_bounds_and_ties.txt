@@ -1,0 +1,6 @@
+c_2, c_3, c_4 = 16 56 144
+Claims A,B hold for all tree degree partitions n<=30; largest M1-delta^2 seen by max degree: {2: 14, 3: 44, 4: 100, 5: 170, 6: 192, 7: 204, 8: 224, 9: 248, 10: 284, 11: 304, 12: 324, 13: 356, 14: 400, 15: 450, 16: 454, 17: 462, 18: 474, 19: 490, 20: 510, 21: 534, 22: 562, 23: 594, 24: 630, 25: 670, 26: 714, 27: 762, 28: 814, 29: 870}
+n=6: non-path partitions with delta^2 >= 4(n-5): ['3^2,1^4 (=)']
+n=32: non-path partitions with delta^2 >= 4(n-5): ['3^15,1^17 (=)']
+n=33: non-path partitions with delta^2 >= 4(n-5): ['3^15,2^1,1^17 (=)']
+Claim C on 300 random (3^t,2^s,1^(t+2)) with t>=22: failures 0
