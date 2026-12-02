@@ -38,7 +38,8 @@ python thr_run.py 44
 # 4. the explicit caterpillars
 python certify_king.py
 
-# 5. Lean proof (needs elan; downloads Mathlib's prebuilt cache)
+# 5. Lean proof: Lean 4.36.0 + Mathlib v4.36.0 (pinned in lean/lean-toolchain and lean/lake-manifest.json)
+#    install elan (https://github.com/leanprover/elan), then:
 cd ../lean && lake exe cache get && lake env lean TdVerify.lean
 ```
 
@@ -63,6 +64,7 @@ for every creation sequence, and evaluates it in the kernel (`decide`). The main
 | `code/support_proof.py` | Table 1 (h(p), p = 2..11) and the support-decomposition proof check for all n >= 26 |
 | `code/table_h_networkx.py` | independent recomputation of Table 1 by building every threshold graph explicitly (networkx) |
 | `code/zagreb_check.py` | the first-Zagreb-index bounds, ties for n <= 33, and the max-degree-3 criterion |
+| `code/prop4_crosscheck.py` | counts the 313,058 tree degree partitions with 6 <= n <= 44 and cross-checks the DP against brute force for all 1,590 with n <= 20 |
 | `code/certify_king.py` | builds the caterpillars with networkx and prints δ² vs 4(n − 5) |
 | `results/` | outputs of the commands above |
 

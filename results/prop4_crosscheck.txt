@@ -1,0 +1,18 @@
+number of tree degree partitions per n: {6: 5, 7: 7, 8: 11, 9: 15, 10: 22, 11: 30, 12: 42, 13: 56, 14: 77, 15: 101, 16: 135, 17: 176, 18: 231, 19: 297, 20: 385, 21: 490, 22: 627, 23: 792, 24: 1002, 25: 1255, 26: 1575, 27: 1958, 28: 2436, 29: 3010, 30: 3718, 31: 4565, 32: 5604, 33: 6842, 34: 8349, 35: 10143, 36: 12310, 37: 14883, 38: 17977, 39: 21637, 40: 26015, 41: 31185, 42: 37338, 43: 44583, 44: 53174}
+total for 6 <= n <= 44: 313058
+n= 6: brute-force max delta^2 = 4 (4(n-5) = 4) OK
+n= 7: brute-force max delta^2 = 8 (4(n-5) = 8) OK
+n= 8: brute-force max delta^2 = 12 (4(n-5) = 12) OK
+n= 9: brute-force max delta^2 = 16 (4(n-5) = 16) OK
+n=10: brute-force max delta^2 = 20 (4(n-5) = 20) OK
+n=11: brute-force max delta^2 = 24 (4(n-5) = 24) OK
+n=12: brute-force max delta^2 = 28 (4(n-5) = 28) OK
+n=13: brute-force max delta^2 = 32 (4(n-5) = 32) OK
+n=14: brute-force max delta^2 = 36 (4(n-5) = 36) OK
+n=15: brute-force max delta^2 = 40 (4(n-5) = 40) OK
+n=16: brute-force max delta^2 = 44 (4(n-5) = 44) OK
+n=17: brute-force max delta^2 = 48 (4(n-5) = 48) OK
+n=18: brute-force max delta^2 = 52 (4(n-5) = 52) OK
+n=19: brute-force max delta^2 = 56 (4(n-5) = 56) OK
+n=20: brute-force max delta^2 = 60 (4(n-5) = 60) OK
+DP vs brute force on all 1590 tree degree partitions with 6 <= n <= 20: mismatches = 0
