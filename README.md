@@ -60,6 +60,9 @@ for every creation sequence, and evaluates it in the kernel (`decide`). The main
 | `code/thr_run.py` | δ² for every tree degree partition of order n |
 | `code/audit_against_king.py` | reproduces every value of δ published in King's paper (98 checks), confirming we use his exact definition |
 | `code/cmp_c_python.py` | compares the C enumerator with the Python enumeration for every n = 6..24 (76 comparisons) |
+| `code/support_proof.py` | Table 1 (h(p), p = 2..11) and the support-decomposition proof check for all n >= 26 |
+| `code/table_h_networkx.py` | independent recomputation of Table 1 by building every threshold graph explicitly (networkx) |
+| `code/zagreb_check.py` | the first-Zagreb-index bounds, ties for n <= 33, and the max-degree-3 criterion |
 | `code/certify_king.py` | builds the caterpillars with networkx and prints δ² vs 4(n − 5) |
 | `results/` | outputs of the commands above |
 
