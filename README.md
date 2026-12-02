@@ -12,6 +12,10 @@ Here δ(G) is the Euclidean distance from the degree partition of G to the neare
 * The same caterpillars beat the path for **every n from 34 to 600**, with δ² = 5n − 52 (n even) and 5n − 53 (n odd).
   The excess over the path is n − 32 (n even) or n − 33 (n odd), which grows without bound.
 * The "equality only for the path" part also fails at n = 6, 32 and 33 (ties).
+* **Formally verified in Lean 4 + Mathlib** ([`lean/TdVerify.lean`](lean/TdVerify.lean)): for every one of the
+  2^33 creation sequences of order 34, the threshold partition is at squared distance ≥ 118 from (3^16, 1^18),
+  the value 118 is attained, and the path's value is 116. The theorems depend only on Lean's standard axioms
+  (`propext`, `Classical.choice`, `Quot.sound`); no `sorry`, no `native_decide` ([`lean/axioms.txt`](lean/axioms.txt)).
 
 Author: Nathan Orlando Gowda (Universitas Padjadjaran, Indonesia). Note: [`paper/note.pdf`](paper/note.pdf). Archived at Zenodo: [doi:10.5281/zenodo.24755761](https://doi.org/10.5281/zenodo.24755761).
 
@@ -33,7 +37,17 @@ python thr_run.py 44
 
 # 4. the explicit caterpillars
 python certify_king.py
+
+# 5. Lean proof (needs elan; downloads Mathlib's prebuilt cache)
+cd ../lean && lake exe cache get && lake env lean TdVerify.lean
 ```
+
+The Lean file defines threshold partitions through creation sequences exactly as in King's paper
+(`degOf`, `degList`, `tp`), proves that the sorted order is "dominating vertices in decreasing order of
+creation, then isolated vertices" (Lemma 2 of the note), proves that the dynamic program is a lower bound
+for every creation sequence, and evaluates it in the kernel (`decide`). The main statement is
+`TdVerify.king_conjecture_fails`. Not formalised: that (3^16, 1^18) is the degree partition of a tree
+(the caterpillar is built explicitly in `code/certify_king.py`).
 
 ## Files
 

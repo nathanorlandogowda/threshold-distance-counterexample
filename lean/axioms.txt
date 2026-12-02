@@ -1,0 +1,5 @@
+$ lake env lean Check.lean   (TdVerify.lean followed by #print axioms)
+'TdVerify.king_conjecture_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TdVerify.caterpillar_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TdVerify.path_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean 4.36.0, Mathlib v4.36.0. No sorry, no native_decide.
