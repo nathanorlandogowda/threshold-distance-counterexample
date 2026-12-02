@@ -1,0 +1,5 @@
+n=32: caterpillar deg seq 3^15,1^17  delta^2=108  path 4(n-5)=108  -> TIES (uniqueness fails)
+n=34: caterpillar deg seq 3^16,1^18  delta^2=118  path 4(n-5)=116  -> VIOLATES
+n=36: caterpillar deg seq 3^17,1^19  delta^2=128  path 4(n-5)=124  -> VIOLATES
+n=42: caterpillar deg seq 3^20,1^22  delta^2=158  path 4(n-5)=148  -> VIOLATES
+path check n=34: 116 = 4(34-5) = 116

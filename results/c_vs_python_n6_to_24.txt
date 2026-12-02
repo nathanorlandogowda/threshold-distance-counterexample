@@ -1,0 +1,1 @@
+C enumerator vs independent Python enumeration, n=6..24: 76 comparisons, mismatches: 0

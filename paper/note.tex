@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A counterexample to the path maximiser conjecture\\ for the threshold distance of trees}
+\author{Nathan Orlando Gowda\\ \small Universitas Padjadjaran, Indonesia}
+\date{December 2, 2026\\ \small doi:10.5281/zenodo.24755761}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+King recently introduced the threshold distance $\delta(G)$ of a graph $G$, the Euclidean distance from the degree partition of $G$ to the nearest threshold partition, and conjectured that among all trees on $n\ge 6$ vertices the path $P_n$ is the unique maximiser, with $\delta(P_n)^2=4(n-5)$. We show that this conjecture is false. The caterpillar on $34$ vertices with degree partition $(3^{16},1^{18})$ has $\delta^2=118>116=\delta(P_{34})^2$, which we verify by exhaustive enumeration of all $2^{33}$ threshold partitions of order $34$. Using an exact $O(n^2)$ dynamic program, we show that the analogous caterpillars beat the path for every order $34\le n\le 600$, with $\delta^2=5n-52$ for even $n$ and $5n-53$ for odd $n$, so the excess over $\delta(P_n)^2$ is $n-32$ for even $n$ and $n-33$ for odd $n$, which is unbounded. The uniqueness part of the conjecture also fails for $n\in\{6,32,33\}$.
+\end{abstract}
+
+\section{Introduction}
+
+For a graph $G$ on $n$ vertices, the \emph{degree partition} $d(G)=(d_1\ge d_2\ge\cdots\ge d_n)$ is its degree sequence sorted in non-increasing order. A \emph{threshold graph} is built from a single vertex by repeatedly adding either an isolated vertex or a dominating vertex (one joined to all existing vertices)~\cite{CH,MP}. The degree partitions of threshold graphs on $n$ vertices, the \emph{threshold partitions}, form a set $\mathrm{TP}(n)$ of size $2^{n-1}$, and they are exactly the extreme points of the polytope of degree partitions~\cite{BSS}.
+
+King~\cite{King} defined the \emph{threshold distance}
+\[
+\delta(G)=\min_{\tau\in \mathrm{TP}(n)}\ \|d(G)-\tau\|,
+\]
+where $\|\cdot\|$ is the Euclidean norm on $\mathbb{R}^n$, and proved, among other results, that $\delta(P_n)^2=4(n-5)$ for $n\ge 6$~\cite[Theorem~5]{King}. Based on computations for $n\le 18$, he proposed the following.
+
+\begin{conjecture}[Path maximiser conjecture {\cite[Conjecture~1]{King}}]
+For any tree $T$ on $n\ge 6$ vertices, $\delta(T)^2\le \delta(P_n)^2=4(n-5)$, with equality if and only if $T\cong P_n$.
+\end{conjecture}
+
+We show that both parts of the conjecture fail.
+
+For $n\ge 6$ let $k=\lfloor (n-2)/2\rfloor$ and let $T_n$ be the caterpillar obtained from a path $v_1v_2\cdots v_k$ by attaching pendant vertices so that every $v_i$ has degree $3$; if $n$ is odd, subdivide one pendant edge once more. Then
+\[
+d(T_n)=\begin{cases}(3^k,1^{k+2}) & n \text{ even},\\ (3^k,2,1^{k+2}) & n\text{ odd}.\end{cases}
+\]
+(For $n=6$, $T_6$ is the double star with degree partition $(3,3,1,1,1,1)$.)
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] $\delta(T_{34})^2=118>116=\delta(P_{34})^2$. Hence Conjecture~1 is false.
+\item[(b)] For every $n$ with $34\le n\le 600$, $\delta(T_n)^2>\delta(P_n)^2$. More precisely, for $14\le n\le 600$,
+\[
+\delta(T_n)^2=\begin{cases}5n-52 & n\text{ even},\\ 5n-53 & n\text{ odd},\end{cases}
+\qquad\text{so}\qquad \delta(T_n)^2-\delta(P_n)^2=n-32 \text{ or } n-33 .
+\]
+\item[(c)] $\delta(T_n)^2=\delta(P_n)^2$ for $n\in\{6,32,33\}$, so the equality characterisation also fails.
+\end{enumerate}
+\end{theorem}
+
+Part (a) is proved by exhaustive enumeration and does not depend on the lemmas below. Parts (b) and (c) use an exact dynamic program, which we justify in Section~\ref{sec:dp}.
+
+\section{The counterexample on 34 vertices}
+
+\paragraph{Upper bound.} Take the creation sequence in which the vertices created at steps $1,3,5$ are dominating and all other vertices are isolated. Its threshold partition is $\tau=(5,4,3,3,2,1,0^{28})$. Against $d(T_{34})=(3^{16},1^{18})$,
+\[
+\|d(T_{34})-\tau\|^2 = (2^2+1^2+0+0+1^2+2^2) + 10\cdot 3^2 + 18\cdot 1^2 = 10+90+18 = 118 .
+\]
+
+\paragraph{Lower bound.} No threshold partition is closer. We enumerated all $2^{33}=8\,589\,934\,592$ creation sequences on $34$ vertices. For each, we computed the degrees directly from the definition, sorted them, and evaluated the squared distance to $(3^{16},1^{18})$. The minimum is $118$, attained by $8$ creation sequences. The same run returns $116$ for $d(P_{34})=(2^{32},1^2)$, in agreement with~\cite[Theorem~5]{King}. The program (about 70 lines of C with OpenMP) ran in $2.5$ minutes on a 16-thread desktop computer. It agrees with an independent Python enumeration of $\mathrm{TP}(n)$ for every order $6\le n\le 24$ (76 comparisons: $T_n$, $P_n$ and two random tree degree partitions for each $n$).
+
+Hence $\delta(T_{34})^2=118>116=4(34-5)$, which proves Theorem~\ref{thm:main}(a).
+
+\section{An exact dynamic program}\label{sec:dp}
+
+A creation sequence is a vector $b=(b_1,\dots,b_{n-1})\in\{0,1\}^{n-1}$. Vertex $0$ is the initial vertex, and vertex $i\ge 1$ is added at step $i$, dominating if $b_i=1$ and isolated if $b_i=0$. Let $a(i)=|\{j>i:b_j=1\}|$. Then
+\[
+\deg(i)=\begin{cases} i+a(i) & \text{if } i\ge 1,\ b_i=1 \ (\text{dominating}),\\ a(i) & \text{if } i=0 \text{ or } b_i=0\ (\text{isolated}).\end{cases}
+\]
+
+\begin{lemma}\label{lem:order}
+(i) If $i<j$ are both dominating, then $\deg(i)\le\deg(j)$. (ii) If $i<j$ are both isolated, then $\deg(i)\ge\deg(j)$. (iii) Every dominating vertex has degree at least that of every isolated vertex. Consequently, the threshold partition lists the dominating vertices in decreasing order of creation, followed by the isolated vertices in increasing order of creation.
+\end{lemma}
+
+\begin{proof}
+(i) $a(i)=a(j)+|\{l\in(i,j]:b_l=1\}|\le a(j)+(j-i)$, so $i+a(i)\le j+a(j)$. (ii) $a$ is non-increasing. (iii) Let $i$ be dominating and $j$ isolated. If $j>i$, then $a(j)\le a(i)\le \deg(i)$. If $j<i$, then $a(j)=a(i)+|\{l\in(j,i]:b_l=1\}|\le a(i)+(i-j)\le a(i)+i=\deg(i)$.
+\end{proof}
+
+Process the steps $i=n-1,n-2,\dots,1$ in this order, and let $\alpha$ and $\gamma$ be the numbers of dominating and isolated steps already processed, so $i=n-1-\alpha-\gamma$. By Lemma~\ref{lem:order}, a dominating step $i$ occupies position $\alpha+1$ of $\tau$ with value $i+\alpha$. An isolated step occupies position $n-\gamma$ with value $\alpha$. Vertex $0$ finally occupies the remaining position $\alpha+1=n-\gamma$ with value $\alpha$. Hence, for any non-increasing $d\in\mathbb{Z}^n$, $\min_{\tau\in\mathrm{TP}(n)}\|d-\tau\|^2=F(0,0)$, where
+\[
+F(\alpha,\gamma)=\begin{cases}
+(d_{\alpha+1}-\alpha)^2, & \alpha+\gamma=n-1,\\[2pt]
+\min\big\{(d_{\alpha+1}-(i+\alpha))^2+F(\alpha+1,\gamma),\ (d_{n-\gamma}-\alpha)^2+F(\alpha,\gamma+1)\big\}, & \text{otherwise},
+\end{cases}
+\]
+with $i=n-1-\alpha-\gamma$. This takes $O(n^2)$ time.
+
+We checked the dynamic program against brute-force enumeration of $\mathrm{TP}(n)$ for every tree degree partition with $n\le 16$ and for about $4000$ random non-increasing sequences, with no discrepancy. It also gives $\delta(T_{34})^2=118$ and $\delta(P_{34})^2=116$, in agreement with Section~2. As a further check that our implementation uses exactly the definition of~\cite{King}, it reproduces every value of $\delta$ reported there: $\delta(P_n)^2=4(n-5)$ for $6\le n\le 39$, $\delta(C_n)^2=4n-14$ for the cycles $C_n$ with $4\le n\le 39$, the characterisation of trees with $\delta^2\in\{0,2\}$ and the bound $\delta(T)^2\ge n-\ell-3$ (\cite[Theorem~2]{King}) for all trees with $n\le 14$, the worked examples ($\delta^2=4$ for 3-methylhexane and $10$ for cyclohexane), and the alkane data of~\cite[Section~5.2]{King} (six of the nine heptane isomers have $\delta^2=4$, and the maximum over alkanes of order $n$ is $4(n-5)$ for $6\le n\le 15$). Evaluating it on $d(T_n)$ for $6\le n\le 600$ gives Theorem~\ref{thm:main}(b) and (c).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rlrrr}
+\toprule
+$n$ & $d(T_n)$ & $\delta(T_n)^2$ & $\delta(P_n)^2=4(n-5)$ & difference\\
+\midrule
+30 & $3^{14},1^{16}$ & 98 & 100 & $-2$ \\
+31 & $3^{14},2,1^{16}$ & 102 & 104 & $-2$ \\
+32 & $3^{15},1^{17}$ & 108 & 108 & $+0$ \\
+33 & $3^{15},2,1^{17}$ & 112 & 112 & $+0$ \\
+34 & $3^{16},1^{18}$ & 118 & 116 & $+2$ \\
+35 & $3^{16},2,1^{18}$ & 122 & 120 & $+2$ \\
+36 & $3^{17},1^{19}$ & 128 & 124 & $+4$ \\
+37 & $3^{17},2,1^{19}$ & 132 & 128 & $+4$ \\
+38 & $3^{18},1^{20}$ & 138 & 132 & $+6$ \\
+39 & $3^{18},2,1^{20}$ & 142 & 136 & $+6$ \\
+40 & $3^{19},1^{21}$ & 148 & 140 & $+8$ \\
+41 & $3^{19},2,1^{21}$ & 152 & 144 & $+8$ \\
+42 & $3^{20},1^{22}$ & 158 & 148 & $+10$ \\
+43 & $3^{20},2,1^{22}$ & 162 & 152 & $+10$ \\
+44 & $3^{21},1^{23}$ & 168 & 156 & $+12$ \\
+\bottomrule
+\end{tabular}
+\caption{Threshold distances of the caterpillars $T_n$ and the paths $P_n$ near the crossover.}
+\end{table}
+
+\section{Remarks}
+
+\begin{remark}
+We also evaluated $\delta^2$ for \emph{every} tree degree partition (all partitions of $2n-2$ into $n$ positive parts) with $6\le n\le 44$. For $7\le n\le 31$ the path is the unique maximiser, in agreement with King's computations for $n\le 18$. At $n=6$, $32$ and $33$ the maximum is shared by $P_n$ and $T_n$. For $34\le n\le 44$ the maximum is attained by $d(T_n)$ and exceeds $4(n-5)$.
+\end{remark}
+
+\begin{remark}
+Since $\delta$ depends only on the degree partition, every tree with degree partition $(3^k,1^{k+2})$ (respectively $(3^k,2,1^{k+2})$) is also a counterexample, not only the caterpillar $T_n$.
+\end{remark}
+
+\paragraph{Open problems.} Is $\max_T \delta(T)^2$, over trees $T$ of order $n\ge 34$, always attained by the degree partition $(3^k,1^{k+2})$ or $(3^k,2,1^{k+2})$? Is $\delta(T_n)^2=5n-52$ (even $n$) and $5n-53$ (odd $n$) for all $n\ge 14$?
+
+\paragraph{Data and code availability.} All programs (the C enumerator, the dynamic program and the verification scripts) and their outputs are archived together with this note at Zenodo, \href{https://doi.org/10.5281/zenodo.24755761}{\nolinkurl{https://doi.org/10.5281/zenodo.24755761}}.
+
+\paragraph{Use of AI tools.} AI tools were used to assist with the computer search, the verification code and the drafting of this note. The author verified all results and takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+\bibitem{BSS} A.~Bhattacharya, S.~Sivasubramanian, M.~K.~Srinivasan, The polytope of degree partitions, \emph{Electron. J. Combin.} \textbf{13} (2006) \#R46.
+\bibitem{CH} V.~Chv\'atal, P.~L.~Hammer, Aggregation of inequalities in integer programming, \emph{Ann. Discrete Math.} \textbf{1} (1977) 145--162.
+\bibitem{King} P.~M.~King, A geometric topological index via threshold partitions, \emph{MATCH Commun. Math. Comput. Chem.} \textbf{98} (2027) 149--175, doi:10.46793/match.98-1.24526.
+\bibitem{MP} N.~V.~R.~Mahadev, U.~N.~Peled, \emph{Threshold Graphs and Related Topics}, Ann. Discrete Math. \textbf{56}, North-Holland, Amsterdam, 1995.
+\end{thebibliography}
+
+\end{document}

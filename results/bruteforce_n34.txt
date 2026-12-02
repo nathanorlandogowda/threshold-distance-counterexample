@@ -1,0 +1,7 @@
+n=34, creation sequences checked: 8589934592
+target 0: min dist^2 = 118, attained by 8 sequences, e.g. mask=21
+target 1: min dist^2 = 116, attained by 4 sequences, e.g. mask=5
+
+real	2m27.511s
+user	0m0.046s
+sys	0m0.015s

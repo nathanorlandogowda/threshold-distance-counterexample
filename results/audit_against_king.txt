@@ -1,0 +1,100 @@
+[OK ] Thm5 path n=6: got 4, paper 4
+[OK ] Thm5 path n=7: got 8, paper 8
+[OK ] Thm5 path n=8: got 12, paper 12
+[OK ] Thm5 path n=9: got 16, paper 16
+[OK ] Thm5 path n=10: got 20, paper 20
+[OK ] Thm5 path n=11: got 24, paper 24
+[OK ] Thm5 path n=12: got 28, paper 28
+[OK ] Thm5 path n=13: got 32, paper 32
+[OK ] Thm5 path n=14: got 36, paper 36
+[OK ] Thm5 path n=15: got 40, paper 40
+[OK ] Thm5 path n=16: got 44, paper 44
+[OK ] Thm5 path n=17: got 48, paper 48
+[OK ] Thm5 path n=18: got 52, paper 52
+[OK ] Thm5 path n=19: got 56, paper 56
+[OK ] Thm5 path n=20: got 60, paper 60
+[OK ] Thm5 path n=21: got 64, paper 64
+[OK ] Thm5 path n=22: got 68, paper 68
+[OK ] Thm5 path n=23: got 72, paper 72
+[OK ] Thm5 path n=24: got 76, paper 76
+[OK ] Thm5 path n=25: got 80, paper 80
+[OK ] Thm5 path n=26: got 84, paper 84
+[OK ] Thm5 path n=27: got 88, paper 88
+[OK ] Thm5 path n=28: got 92, paper 92
+[OK ] Thm5 path n=29: got 96, paper 96
+[OK ] Thm5 path n=30: got 100, paper 100
+[OK ] Thm5 path n=31: got 104, paper 104
+[OK ] Thm5 path n=32: got 108, paper 108
+[OK ] Thm5 path n=33: got 112, paper 112
+[OK ] Thm5 path n=34: got 116, paper 116
+[OK ] Thm5 path n=35: got 120, paper 120
+[OK ] Thm5 path n=36: got 124, paper 124
+[OK ] Thm5 path n=37: got 128, paper 128
+[OK ] Thm5 path n=38: got 132, paper 132
+[OK ] Thm5 path n=39: got 136, paper 136
+[OK ] cycle n=4: got 2, paper 2
+[OK ] cycle n=5: got 6, paper 6
+[OK ] cycle n=6: got 10, paper 10
+[OK ] cycle n=7: got 14, paper 14
+[OK ] cycle n=8: got 18, paper 18
+[OK ] cycle n=9: got 22, paper 22
+[OK ] cycle n=10: got 26, paper 26
+[OK ] cycle n=11: got 30, paper 30
+[OK ] cycle n=12: got 34, paper 34
+[OK ] cycle n=13: got 38, paper 38
+[OK ] cycle n=14: got 42, paper 42
+[OK ] cycle n=15: got 46, paper 46
+[OK ] cycle n=16: got 50, paper 50
+[OK ] cycle n=17: got 54, paper 54
+[OK ] cycle n=18: got 58, paper 58
+[OK ] cycle n=19: got 62, paper 62
+[OK ] cycle n=20: got 66, paper 66
+[OK ] cycle n=21: got 70, paper 70
+[OK ] cycle n=22: got 74, paper 74
+[OK ] cycle n=23: got 78, paper 78
+[OK ] cycle n=24: got 82, paper 82
+[OK ] cycle n=25: got 86, paper 86
+[OK ] cycle n=26: got 90, paper 90
+[OK ] cycle n=27: got 94, paper 94
+[OK ] cycle n=28: got 98, paper 98
+[OK ] cycle n=29: got 102, paper 102
+[OK ] cycle n=30: got 106, paper 106
+[OK ] cycle n=31: got 110, paper 110
+[OK ] cycle n=32: got 114, paper 114
+[OK ] cycle n=33: got 118, paper 118
+[OK ] cycle n=34: got 122, paper 122
+[OK ] cycle n=35: got 126, paper 126
+[OK ] cycle n=36: got 130, paper 130
+[OK ] cycle n=37: got 134, paper 134
+[OK ] cycle n=38: got 138, paper 138
+[OK ] cycle n=39: got 142, paper 142
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=3: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=4: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=5: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=6: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=7: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=8: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=9: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=10: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=11: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=12: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=13: got 0, paper 0
+[OK ] Thm2 (i)-(iii) + delta^2>=n-l-3, all trees n=14: got 0, paper 0
+[OK ] 3-methylhexane (3,2,2,2,1,1,1): got 4, paper 4
+[OK ] cyclohexane (2^6): got 10, paper 10
+[OK ] distinct alkane degree sequences at n=15: got 21, paper 21
+[OK ] distinct alkane degree sequences n=2..15 (methane excluded): got 123, paper 123
+[OK ] heptane isomers: got 9, paper 9
+[OK ] heptane isomers with delta^2=4: got 6, paper 6
+[OK ] max over alkanes n=6: got 4, paper 4
+[OK ] max over alkanes n=7: got 8, paper 8
+[OK ] max over alkanes n=8: got 12, paper 12
+[OK ] max over alkanes n=9: got 16, paper 16
+[OK ] max over alkanes n=10: got 20, paper 20
+[OK ] max over alkanes n=11: got 24, paper 24
+[OK ] max over alkanes n=12: got 28, paper 28
+[OK ] max over alkanes n=13: got 32, paper 32
+[OK ] max over alkanes n=14: got 36, paper 36
+[OK ] max over alkanes n=15: got 40, paper 40
+
+ALL CHECKS PASS
